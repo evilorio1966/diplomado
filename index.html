@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Interactivo: Propuesta de Curso de IA ISFODOSU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Colores ISFODOSU:
+           Azul Primario: #003082
+           Verde Primario: #299926
+        */
+        :root {
+            --isfodosu-blue: #003082;
+            --isfodosu-green: #299926;
+            --isfodosu-light-blue: #e0f2fe; /* light blue for backgrounds */
+            --isfodosu-light-green: #ecfdf5; /* light green for backgrounds */
+            --text-dark: #1f2937; /* Dark gray for main text */
+            --text-medium: #4b5563; /* Medium gray for secondary text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--isfodosu-light-blue); /* Fondo general con un toque de azul institucional */
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 960px; /* Ancho máximo para el contenido */
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header-section {
+            background: linear-gradient(135deg, var(--isfodosu-blue) 0%, #1a4a9c 100%); /* Degradado azul */
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1.5rem; /* Bordes más redondeados */
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .header-section h1 {
+            font-size: 3rem; /* Título más grande */
+            font-weight: 800; /* Extra bold */
+            margin-bottom: 0.75rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header-section p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Bordes más redondeados */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1), 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05); /* Borde sutil */
+        }
+        .card h2 {
+            color: var(--isfodosu-blue);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--isfodosu-green); /* Línea verde debajo del título */
+            padding-bottom: 0.5rem;
+        }
+        .accordion-header {
+            background-color: var(--isfodosu-blue); /* Azul institucional para los encabezados */
+            color: white;
+            border-radius: 1rem;
+            padding: 1.25rem 1.75rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .accordion-header:hover {
+            background-color: #1a4a9c; /* Un azul ligeramente más oscuro */
+            transform: translateY(-3px); /* Efecto de elevación */
+        }
+        .accordion-header .arrow {
+            transition: transform 0.3s ease;
+        }
+        .accordion-header.active .arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            background-color: var(--isfodosu-light-blue); /* Fondo más claro para el contenido */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 0.5rem;
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            opacity: 0;
+            max-height: 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .accordion-content.active {
+            display: block;
+            opacity: 1;
+            max-height: 1000px; /* Aumentado para contenidos potencialmente más largos */
+        }
+        .question-box {
+            background-color: var(--isfodosu-light-green); /* Verde claro para las cajas de preguntas */
+            border-left: 5px solid var(--isfodosu-green); /* Borde verde vibrante */
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: var(--text-medium);
+        }
+        .question-box p:first-child {
+            font-weight: 600;
+            color: var(--isfodosu-green);
+            margin-bottom: 0.5rem;
+        }
+        .button {
+            background-color: var(--isfodosu-green); /* Verde institucional para los botones */
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 6px 10px -2px rgba(0, 0, 0, 0.15), 0 3px 5px -2px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+        .button:hover {
+            background-color: #228220; /* Un verde más oscuro al pasar el ratón */
+            transform: translateY(-3px);
+        }
+        .button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+        }
+        .input-field {
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            width: 100%;
+            margin-top: 0.75rem;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #f8fafc;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--isfodosu-blue);
+            box-shadow: 0 0 0 3px rgba(0, 48, 130, 0.2);
+        }
+        .response-box {
+            background-color: #e0f7fa; /* Un azul muy claro para las respuestas */
+            border-left: 5px solid var(--isfodosu-blue); /* Azul institucional */
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+            white-space: pre-wrap; /* Para preservar saltos de línea */
+            color: var(--text-dark);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-left-color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 0.75rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .footer-section {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+        .icon {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+            font-size: 1.2em; /* Adjust icon size */
+            color: var(--isfodosu-green);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header-section">
+            <h1><span class="icon">&#129504;</span> Inteligencia Artificial en la Enseñanza y el Aprendizaje</h1>
+            <p>Una propuesta de capacitación innovadora para educadores del <span class="font-bold">ISFODOSU</span></p>
+        </header>
+
+        <div class="card">
+            <h2><span class="icon">&#128220;</span> Resumen del Curso</h2>
+            <p class="text-gray-700 mb-4">
+                Este curso integral ofrece una inmersión profunda en el mundo de la Inteligencia Artificial (IA) y su vasto potencial pedagógico. Está meticulosamente diseñado para educadores que desean no solo comprender, sino también explorar, experimentar e integrar de manera efectiva herramientas basadas en IA en sus contextos educativos, siempre con un enfoque primordial en consideraciones pedagógicas y éticas.
+            </p>
+            <p class="text-gray-700">
+                La modalidad de instrucción es completamente en línea, combinando sesiones sincrónicas interactivas con actividades asincrónicas flexibles. El curso se estructura como un taller dinámico, fomentando la participación activa y el compromiso de cada participante. Cada sesión está cuidadosamente diseñada para incluir una sólida introducción teórica, actividades prácticas que permiten la aplicación directa de los conocimientos, y valiosas oportunidades para la reflexión individual y el enriquecedor intercambio entre pares.
+            </p>
+            <div class="question-box">
+                <p>💡 Pregunta para la reflexión:</p>
+                <p>¿Cómo crees que la combinación de sesiones sincrónicas y asincrónicas, junto con el enfoque de taller, optimiza la experiencia de aprendizaje para los educadores ocupados?</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">&#128218;</span> Temas Clave y Estructura Detallada</h2>
+            <p class="text-gray-700 mb-4">
+                El currículo abarca desde los fundamentos de la IA hasta su aplicación práctica en el aula, la investigación y la gestión del aprendizaje. La estructura tentativa consta de 13 sesiones cuidadosamente secuenciadas, con la flexibilidad de una sesión extra para profundizar en temas emergentes.
+            </p>
+            <div class="accordion-container mt-6">
+                <!-- Sesión 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 1: ¿Qué es la IA? ¿Moda pasajera o transformación educativa?</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Exploración de los antecedentes históricos y los conceptos clave de la IA. Análisis de las tendencias actuales en tecnología educativa y un enfoque práctico en herramientas como ChatGPT para iniciar la discusión.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Consideras que esta primera sesión establece una base sólida y motivadora para entender la relevancia de la IA en la educación actual?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 2: ¿Cómo funciona realmente la IA?</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Introducción a los conceptos básicos: aprendizaje automático, redes neuronales y modelos de lenguaje grandes (LLMs). Se discutirán sus fortalezas, limitaciones, sesgos y el fenómeno de las "alucinaciones", culminando con la práctica de redacción de prompts efectivos.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Es adecuado introducir la redacción de prompts tan temprano en el curso? ¿Qué beneficios o desafíos podría presentar esta secuencia?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 3: Tecno-Pedagogía con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Integración de los modelos SAMR y TPACK con la IA para un diseño instruccional mejorado. Se explorarán herramientas de visualización de texto a imagen e infografías (ej., Ideogram, Napkin AI).</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cómo crees que la integración de los modelos SAMR y TPACK con IA puede ayudar a los educadores a diseñar experiencias de aprendizaje más efectivas y transformadoras?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 4: Creación de materiales didácticos con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Aplicación de herramientas de IA (ej., Eduaide, MagicSchool y ChatGPT) para la planificación de lecciones. Se abordará la diferenciación de contenido para poblaciones estudiantiles diversas y la adaptación del modelo ADDIE en la era de la IA.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Qué desafíos o beneficios anticipas al usar la IA para diferenciar contenido educativo para estudiantes con diversas necesidades y estilos de aprendizaje?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 5 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 5: Fundamentos éticos y uso responsable de la IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Discusión crítica sobre cuándo no usar IA. Se analizarán temas cruciales como la privacidad de datos, la dependencia del aprendizaje y la equidad digital, así como los dilemas éticos emergentes en el uso de la IA en contextos educativos.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Por qué es absolutamente crucial abordar los fundamentos éticos de la IA de manera profunda en un curso dirigido a educadores?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 6 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 6: Integridad académica y evaluación en la era de la IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Análisis del plagio, la autoría y el uso indebido de la IA en el trabajo estudiantil. Se presentarán estrategias para fomentar la honestidad académica y se discutirán las herramientas de detección de IA (ej., GPTZero, Turnitin) y sus limitaciones, cuestionando su fiabilidad.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Qué estrategias innovadoras y proactivas podrían implementarse para fomentar una cultura de integridad académica genuina en un mundo permeado por la IA?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 7 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 7: Creación de actividades educativas con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Diseño de juegos educativos con IA (ej., Canva AI, Claude Artifacts). Generación automatizada de cuestionarios, rúbricas y hojas de trabajo. Creación de visuales interactivas con Canva AI, Gamma u otras herramientas similares.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cómo pueden los juegos educativos diseñados con IA mejorar significativamente la motivación, el compromiso y la retención del aprendizaje en los estudiantes?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 8 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 8: Repensar la evaluación en la era de la IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Diseño de tareas de evaluación que minimicen el uso indebido de IA. Exploración de formatos de evaluación que promuevan la agencia y la apropiación del proceso educativo por parte del estudiante. Reformulación de rúbricas para destacar el proceso sobre el producto, el pensamiento crítico y la originalidad.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Qué tipo de evaluaciones crees que serán más efectivas y auténticas para medir el aprendizaje genuino y las habilidades del siglo XXI en la era de la IA?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión extra -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión extra: Chatbots y aprendizaje personalizado con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Diseño y uso de chatbots educativos para simulaciones y juegos de rol (ej., MyGPTs, Poe). Exploración de herramientas adaptativas que permiten trayectorias de aprendizaje personalizadas (ej., Diffit, Curipod).</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cómo pueden los chatbots y las herramientas adaptativas transformar radicalmente la experiencia de aprendizaje, haciéndola más individualizada y efectiva para cada estudiante?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 9 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 9: Herramientas de IA para revisión de literatura y búsqueda académica</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Uso de herramientas de IA para búsqueda, filtrado y resumen de fuentes académicas (ej., ResearchRabbit, Elicit, Perplexity, Undermind). Aplicación de IA para explorar temas, analizar datos y generar resúmenes basados en fuentes (ej., Deep Research, NotebookLM). Se abordarán consideraciones éticas y metodológicas en la búsqueda académica asistida por IA.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Qué impacto potencial podría tener el uso extensivo de la IA en la revisión de literatura en la calidad, profundidad y originalidad de la investigación académica?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 10 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 10: Escritura académica y gestión de referencias con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Herramientas de IA para esquematizar, redactar y revisar textos académicos (ej., SciSpace, Jenni). Gestión de referencias con IA (ej., Zotero con plugins de IA, ChatGPT). Discusión sobre los desafíos y oportunidades en la escritura con IA: estilo, citaciones y transparencia.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cuáles son los principales desafíos éticos y prácticos que surgen al usar IA para la redacción y gestión de referencias en trabajos académicos, y cómo pueden mitigarse?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 11 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 11: Diseño de experiencias educativas integradas con IA</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Aplicación de los marcos ADDIE, SAMR y TPACK para la planificación de experiencias educativas con IA. Énfasis en la alineación estratégica del uso de IA con los objetivos y resultados de aprendizaje definidos.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cómo podemos asegurar que la integración de la IA en las experiencias educativas se alinee verdaderamente con los objetivos de aprendizaje fundamentales, evitando el uso superficial de la tecnología?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 12 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 12: Implementación de IA en plataformas LMS (enfoque en Moodle)</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Exploración de plugins de Moodle para cuestionarios generados por IA y asistentes de calificación. Estrategias para la integración efectiva de herramientas de IA en cursos en línea dentro de entornos LMS.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Cuáles son los beneficios más significativos y los riesgos potenciales de integrar plugins de IA directamente en plataformas LMS ampliamente utilizadas como Moodle?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesión 13 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Sesión 13: Presentaciones de proyectos finales</span>
+                        <span class="arrow">&#9660;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Los participantes tendrán la oportunidad de presentar sus proyectos finales, demostrando la aplicación práctica de los conocimientos, habilidades y herramientas de IA adquiridas durante el curso en sus propios contextos educativos.</p>
+                        <div class="question-box">
+                            <p>💡 Pregunta para la reflexión:</p>
+                            <p>¿Qué tipo de proyectos finales serían los más indicados para demostrar una comprensión profunda y una aplicación innovadora de la IA en el ámbito educativo?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">&#128172;</span> Pregunta Abierta al Modelo de Lenguaje</h2>
+            <p class="text-gray-700 mb-4">
+                ¿Tienes alguna pregunta específica sobre esta propuesta de curso? Escribe tu consulta a continuación y el modelo de lenguaje intentará responderla basándose en el contenido proporcionado.
+            </p>
+            <textarea id="llm-question" class="input-field h-32 mb-4" placeholder="Ej: ¿Qué herramientas de IA se mencionan para la creación de materiales didácticos?"></textarea>
+            <button class="button" onclick="askLLM()">
+                <span class="icon">&#128172;</span> Preguntar al Modelo de Lenguaje
+                <span id="loading-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="llm-response" class="response-box mt-4 hidden"></div>
+        </div>
+
+        <footer class="footer-section">
+            <p>&copy; 2025 Propuesta de Curso: Inteligencia Artificial en la Enseñanza y el Aprendizaje</p>
+            <p>Para Mofet / ISFODOSU</p>
+            <p>Dr. Laura Levin - Actualizado el 14/7/25</p>
+            <p>Contacto: hanhala@macam.ac.il | Tel. 972-3-6901406</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Función para alternar el contenido del acordeón
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow');
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                content.style.maxHeight = '0';
+                arrow.innerHTML = '&#9660;'; // Flecha hacia abajo
+            } else {
+                // Cierra todos los demás acordeones
+                document.querySelectorAll('.accordion-content.active').forEach(item => {
+                    item.classList.remove('active');
+                    item.style.maxHeight = '0';
+                    item.previousElementSibling.querySelector('.arrow').innerHTML = '&#9660;';
+                });
+                content.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + 'px'; // Ajusta la altura dinámicamente
+                arrow.innerHTML = '&#9650;'; // Flecha hacia arriba
+            }
+        }
+
+        // Función para hacer una pregunta al modelo de lenguaje
+        async function askLLM() {
+            const question = document.getElementById('llm-question').value;
+            const responseBox = document.getElementById('llm-response');
+            const loadingSpinner = document.getElementById('loading-spinner');
+
+            if (!question.trim()) {
+                responseBox.classList.remove('hidden');
+                responseBox.innerHTML = 'Por favor, escribe una pregunta para el modelo de lenguaje.';
+                return;
+            }
+
+            responseBox.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                let chatHistory = [];
+                // Incluir el contenido del documento PDF en el historial para que el LLM tenga contexto
+                const proposalContent = `
+                    Resumen del curso:
+                    Este curso ofrece una introducción profunda al mundo de la Inteligencia Artificial (IA) y su potencial pedagógico en la enseñanza y el aprendizaje. Está diseñado para educadores que buscan comprender, explorar, experimentar e integrar de manera significativa herramientas basadas en IA en contextos educativos, con un enfoque en consideraciones pedagógicas y éticas.
+                    La modalidad de instrucción es en línea, con una combinación de sesiones sincrónicas y asincrónicas. Está estructurado como un taller, requiriendo participación activa y compromiso de los participantes. Cada sesión incluirá una introducción teórica, actividades prácticas y oportunidades para la reflexión y el intercambio entre pares.
+
+                    Temas principales:
+                    - Introducción a la IA, IA Generativa y sus aplicaciones en educación
+                    - La IA como herramienta para instructores (para enseñanza y evaluación)
+                    - La IA para el aprendizaje, incluyendo aprendizaje personalizado
+                    - Integración de IA en Sistemas de Gestión del Aprendizaje (ej., Moodle)
+
+                    Estructura tentativa del curso (13 sesiones):
+                    Sesión 1: ¿Qué es la IA? ¿Moda pasajera o transformación educativa? (Antecedentes históricos, conceptos clave, ChatGPT)
+                    Sesión 2: ¿Cómo funciona realmente la IA? (Aprendizaje automático, LLMs, prompts efectivos)
+                    Sesión 3: Tecno-Pedagogía con IA (Modelos SAMR y TPACK con IA, herramientas de visualización)
+                    Sesión 4: Creación de materiales didácticos con IA (Planificación de lecciones, diferenciación, modelo ADDIE, Eduaide, MagicSchool, ChatGPT)
+                    Sesión 5: Fundamentos éticos y uso responsable de la IA (Privacidad, equidad digital, dilemas éticos)
+                    Sesión 6: Integridad académica y evaluación en la era de la IA (Plagio, detección de IA, fomento de honestidad, GPTZero, Turnitin)
+                    Sesión 7: Creación de actividades educativas con IA (Juegos educativos, cuestionarios, rúbricas, visuales interactivas, Canva AI, Claude Artifacts, Gamma)
+                    Sesión 8: Repensar la evaluación en la era de la IA (Diseño de tareas, formatos de evaluación, reformulación de rúbricas)
+                    Sesión extra (entre 8 y 9): Chatbots y aprendizaje personalizado con IA (Chatbots educativos, herramientas adaptativas, MyGPTs, Poe, Diffit, Curipod)
+                    Sesión 9: Herramientas de IA para revisión de literatura y búsqueda académica (Búsqueda, filtrado, resumen, ética, ResearchRabbit, Elicit, Perplexity, Undermind, Deep Research, NotebookLM)
+                    Sesión 10: Escritura académica y gestión de referencias con IA (Esquematizar, redactar, revisar, gestión de referencias, desafíos, SciSpace, Jenni, Zotero, ChatGPT)
+                    Sesión 11: Diseño de experiencias educativas integradas con IA (Marcos ADDIE, SAMR, TPACK, alineación con objetivos)
+                    Sesión 12: Implementación de IA en plataformas LMS (enfoque en Moodle) (Plugins, asistentes de calificación, integración)
+                    Sesión 13: Presentaciones de proyectos finales
+                `;
+                chatHistory.push({ role: "user", parts: [{ text: `Basándote en la siguiente propuesta de curso, responde a la pregunta del usuario de forma concisa y clara. Si la información no está explícitamente en la propuesta, indica que no se menciona.\n\n${proposalContent}\n\nPregunta del usuario: ${question}` }] });
+
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    responseBox.innerHTML = text;
+                } else {
+                    responseBox.innerHTML = 'No se pudo obtener una respuesta del modelo de lenguaje. Inténtalo de nuevo.';
+                }
+            } catch (error) {
+                console.error('Error al llamar al modelo de lenguaje:', error);
+                responseBox.innerHTML = 'Ocurrió un error al procesar tu solicitud. Por favor, revisa la consola para más detalles.';
+            } finally {
+                loadingSpinner.classList.add('hidden');
+                responseBox.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
